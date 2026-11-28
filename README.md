@@ -9,15 +9,7 @@ A serverless **Intelligent Document Processing (IDP) & GenAI Auditing** microser
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Client[Client / OpenAPI UI] -->|HTTPS POST PDF| ACA[Azure Container App<br/>FastAPI Non-Root Container<br/>Scale-to-Zero]
-    ACA -->|System-Assigned Managed Identity<br/>Cognitive Services User| DocInt[Azure AI Document Intelligence<br/>prebuilt-invoice]
-    DocInt -->|Structured Fields + Confidence| ACA
-    ACA -->|Entra ID Bearer Token<br/>Cognitive Services OpenAI User| AOAI[Azure OpenAI<br/>gpt-5-mini]
-    AOAI -->|Normalized JSON + Audit Flag| ACA
-    ACA -->|HTTP 200 ERP-Ready JSON| Client
-```
+![Azure GenAI IDP Architecture](docs/images/architecture.gif)
 
 ## Core Platform Capabilities
 
